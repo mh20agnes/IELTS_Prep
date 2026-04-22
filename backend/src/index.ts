@@ -9,6 +9,7 @@ import studyPlanRoutes from './routes/studyPlanRoutes';
 import readingRoutes from './routes/readingRoutes';
 import listeningRoutes from './routes/listeningRoutes';
 import testGenRoutes from './routes/testGenRoutes';
+import dashboardRoutes from './routes/dashboardRoutes';
 
 dotenv.config();
 
@@ -27,6 +28,7 @@ app.use('/api/study-plan', studyPlanRoutes);
 app.use('/api/reading', readingRoutes);
 app.use('/api/listening', listeningRoutes);
 app.use('/api/test-gen', testGenRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'IELTS Prep API is running.' });
