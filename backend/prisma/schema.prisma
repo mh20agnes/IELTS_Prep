@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  passwordHash     String?
+  name             String?
+  targetBand       Float?
+  examDate         DateTime?
+  preferredTest    String?           @default("academic") // academic or general
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  writingAttempts  WritingAttempt[]
+  speakingAttempts SpeakingAttempt[]
+  readingAttempts  ReadingAttempt[]
+  listeningAttempts ListeningAttempt[]
+  chatMessages     AiChatMessage[]
+  studyPlans       StudyPlan[]
+  generatedTests   GeneratedTest[]
+}
+
+model WritingAttempt {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  taskType        String   // academic_task1, general_task1, academic_task2, general_task2
+  prompt          String
+  content         String
+  wordCount       Int
+  
+  overallBand     Float?
+  taskAchievement Float?
+  coherence       Float?
+  lexical         Float?
+  grammatical     Float?
+  feedback        String?
+  
+  createdAt       DateTime @default(now())
+}
+
+model SpeakingAttempt {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  part            Int      // 1, 2, or 3
+  prompt          String
+  audioUrl        String?
+  transcript      String?
+  
+  overallBand     Float?
+  fluency         Float?
+  lexical         Float?
+  grammatical     Float?
+  pronunciation   Float?
+  feedback        String?
+  
+  createdAt       DateTime @default(now())
+}
+
+model ReadingAttempt {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  testId          String?
+  score           Float?
+  correctAnswers  Int?
+  totalQuestions  Int?
+  
+  details         String?    // Detailed answers and feedback
+  createdAt       DateTime @default(now())
+}
+
+model ListeningAttempt {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  testId          String?
+  score           Float?
+  correctAnswers  Int?
+  totalQuestions  Int?
+  
+  details         String?    // Detailed answers and feedback
+  createdAt       DateTime @default(now())
+}
+
+model AiChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      String   // user or assistant
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model StudyPlan {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  planData  String     // The generated plan details
+  createdAt DateTime @default(now())
+}
+
+model GeneratedTest {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  module         String   // writing, speaking, reading, listening
+  topic          String
+  difficulty     String
+  contentHash    String   // SHA-256 hash to prevent exact duplicates
+  testData       String   // JSON containing the full prompt/passage/questions
+  createdAt      DateTime @default(now())
+}
