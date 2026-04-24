@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id               String            @id @default(uuid())
+  id               String            @id @default(auto()) @map("_id") @db.ObjectId
   email            String            @unique
   passwordHash     String?
   name             String?
@@ -28,8 +28,8 @@ model User {
 }
 
 model WritingAttempt {
-  id              String   @id @default(uuid())
-  userId          String
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String   @db.ObjectId
   user            User     @relation(fields: [userId], references: [id])
   taskType        String   // academic_task1, general_task1, academic_task2, general_task2
   prompt          String
@@ -47,8 +47,8 @@ model WritingAttempt {
 }
 
 model SpeakingAttempt {
-  id              String   @id @default(uuid())
-  userId          String
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String   @db.ObjectId
   user            User     @relation(fields: [userId], references: [id])
   part            Int      // 1, 2, or 3
   prompt          String
@@ -66,8 +66,8 @@ model SpeakingAttempt {
 }
 
 model ReadingAttempt {
-  id              String   @id @default(uuid())
-  userId          String
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String   @db.ObjectId
   user            User     @relation(fields: [userId], references: [id])
   testId          String?
   score           Float?
@@ -79,8 +79,8 @@ model ReadingAttempt {
 }
 
 model ListeningAttempt {
-  id              String   @id @default(uuid())
-  userId          String
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String   @db.ObjectId
   user            User     @relation(fields: [userId], references: [id])
   testId          String?
   score           Float?
@@ -92,8 +92,8 @@ model ListeningAttempt {
 }
 
 model AiChatMessage {
-  id        String   @id @default(uuid())
-  userId    String
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
   user      User     @relation(fields: [userId], references: [id])
   role      String   // user or assistant
   content   String
@@ -101,16 +101,16 @@ model AiChatMessage {
 }
 
 model StudyPlan {
-  id        String   @id @default(uuid())
-  userId    String
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
   user      User     @relation(fields: [userId], references: [id])
   planData  String     // The generated plan details
   createdAt DateTime @default(now())
 }
 
 model GeneratedTest {
-  id             String   @id @default(uuid())
-  userId         String
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
   user           User     @relation(fields: [userId], references: [id])
   module         String   // writing, speaking, reading, listening
   topic          String

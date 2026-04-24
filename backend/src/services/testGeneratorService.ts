@@ -92,6 +92,7 @@ Return strictly JSON:
   while (attempts < 3) {
     try {
       const responseText = await generateJsonContent(systemPrompt);
+      if (!responseText) throw new Error("Empty response from AI");
       const parsed = JSON.parse(responseText.replace(/```json/g, '').replace(/```/g, '').trim());
       
       const contentHash = hashString(parsed.prompt || parsed.content || parsed.transcript);

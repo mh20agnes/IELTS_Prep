@@ -42,6 +42,7 @@ Then, evaluate the response and provide your evaluation in strict JSON format wi
     let aiResult;
     try {
       const aiResultString = await generateJsonContent(aiPrompt as any);
+      if (!aiResultString) throw new Error("Empty response from AI");
       aiResult = JSON.parse(aiResultString.replace(/```json/g, '').replace(/```/g, '').trim());
     } catch (e: any) {
       console.error("AI Evaluation failed, using fallback:", e?.message);

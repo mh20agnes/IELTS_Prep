@@ -29,6 +29,9 @@ Provide your evaluation in strict JSON format with the following keys:
     let aiResult;
     try {
       const aiResultString = await generateJsonContent(systemPrompt);
+      if (!aiResultString) {
+        throw new Error("AI returned empty or undefined content");
+      }
       aiResult = JSON.parse(aiResultString.replace(/```json/g, '').replace(/```/g, '').trim());
     } catch (e: any) {
       console.error("AI Evaluation failed, using fallback:", e?.message);

@@ -39,6 +39,7 @@ Provide your response in strict JSON format with the following structure:
     let planData;
     try {
       const aiResultString = await generateJsonContent(systemPrompt);
+      if (!aiResultString) throw new Error("Empty response from AI");
       planData = JSON.parse(aiResultString.replace(/```json/g, '').replace(/```/g, '').trim());
     } catch (e: any) {
       console.error("AI Evaluation failed, using fallback:", e?.message);

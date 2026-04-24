@@ -38,6 +38,7 @@ export const chatWithTutor = async (req: Request, res: Response) => {
     let aiResponse;
     try {
       aiResponse = await generateContent(promptContext, systemPrompt);
+      if (!aiResponse) throw new Error("Empty response from AI");
     } catch (e: any) {
       console.error("AI Evaluation failed, using fallback:", e?.message);
       aiResponse = "I'm currently experiencing high demand. However, I noticed you're working hard! Keep practicing your vocabulary and sentence structures. (Note: This is an offline fallback response due to AI API rate limits.)";
